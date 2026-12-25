@@ -46,7 +46,7 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
       adaptiveIcon: {
         foregroundImage: './assets/images/adaptive-icon.png',
         monochromeImage: './assets/images/monochrome-icon.png',
-        backgroundColor: '#ffffff',
+        backgroundColor: '#000218',
       },
       predictiveBackGestureEnabled: false,
       package: 'com.msktube.app',
@@ -69,10 +69,10 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
           image: './assets/images/splash-icon.png',
           imageWidth: 200,
           resizeMode: 'contain',
-          backgroundColor: '#f9fafb',
+          backgroundColor: '#000218',
           dark: {
             image: './assets/images/splash-icon.png',
-            backgroundColor: '#27272a',
+            backgroundColor: '#000218',
           },
         },
       ],

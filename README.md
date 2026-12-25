@@ -1,4 +1,4 @@
-# <img src="desktop/icon.png" align="top" height="44"> MSK-Tube
+# <img src="assets/images/MSK-Tube Logo.png" align="top" height="44"> MSK-Tube
 
 Android, iOS, and Desktop app for YouTube and YouTube Music (cloned from [NouTube](https://github.com/nonbili/NouTube)).
 
