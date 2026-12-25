@@ -1265,7 +1265,7 @@ export const SettingsTransferContent: React.FC<{
   }
 
   const onClickExportList = async () => {
-    const filename = `NouTube_bookmarks_${Date.now()}.csv`
+    const filename = `MSK-Tube_bookmarks_${Date.now()}.csv`
     await saveFile(filename, exportBookmarksCsv())
   }
 
@@ -1363,7 +1363,7 @@ export const SettingsTransferContent: React.FC<{
         <View className={surfaceCls}>
           <SettingsActionRow
             label={t('settings.importList')}
-            description="Plain text, copied links, or a NouTube CSV export"
+            description="Plain text, copied links, or an MSK-Tube CSV export"
             icon="playlist-add"
             onPress={() => {
               void onClickImportList()

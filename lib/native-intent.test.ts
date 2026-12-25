@@ -12,6 +12,7 @@ describe('external YouTube routing', () => {
         'https://youtu.be/abc123',
         'https://music.youtube.com/watch?v=abc123',
         'https://www.youtube.com/shorts/abc123',
+        'msktube://www.youtube.com/watch?v=abc123',
         'noutube://www.youtube.com/watch?v=abc123',
       ]) {
         expect(redirectSystemPath({ path, initial })).toBe('/')
@@ -20,7 +21,7 @@ describe('external YouTube routing', () => {
   }
 
   it('preserves authentication and unrelated app paths', () => {
-    for (const path of ['noutube:auth?code=example', '/', '/settings', 'https://example.com/watch?v=abc123']) {
+    for (const path of ['msktube:auth?code=example', 'noutube:auth?code=example', '/', '/settings', 'https://example.com/watch?v=abc123']) {
       expect(redirectSystemPath({ path, initial: false })).toBe(path)
     }
   })

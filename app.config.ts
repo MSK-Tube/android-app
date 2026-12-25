@@ -17,15 +17,15 @@ const intentFilters = [
 
 module.exports = ({ config }: { config: ExpoConfig }) => {
   return {
-    name: 'NouTube',
-    slug: 'noutube',
+    name: 'MSK-Tube',
+    slug: 'msk-tube',
     version,
     icon: './assets/images/icon.png',
-    scheme: 'noutube',
+    scheme: 'msktube',
     userInterfaceStyle: 'automatic',
     ios: {
       supportsTablet: true,
-      bundleIdentifier: 'jp.nonbili.noutube',
+      bundleIdentifier: 'com.msktube.app',
       appleTeamId: 'NXW8RMPV8L',
       // Pinned so new builds stay on the same TestFlight version; review may still be required.
       version: iosVersion,
@@ -49,7 +49,7 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
         backgroundColor: '#ffffff',
       },
       predictiveBackGestureEnabled: false,
-      package: 'jp.nonbili.noutube',
+      package: 'com.msktube.app',
       intentFilters,
     },
     web: {

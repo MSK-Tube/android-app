@@ -43,8 +43,14 @@ jobs:
           echo "BUILD_TOOL_VERSION=$BUILD_TOOL_VERSION" >> $GITHUB_ENV
           echo build tool version: $BUILD_TOOL_VERSION
           echo "VERSION_CODE=$(jq -r '.versionCode' package.json)" >> $GITHUB_ENV
+          if [ -n "${{ secrets.SIGNING_KEY }}" ]; then
+            echo "HAS_SIGNING_KEY=true" >> $GITHUB_ENV
+          else
+            echo "HAS_SIGNING_KEY=false" >> $GITHUB_ENV
+          fi
 
       - uses: r0adkll/sign-android-release@v1
+        if: ${{ env.HAS_SIGNING_KEY == 'true' }}
         name: sign apk
         id: sign_apk
         with:
@@ -57,6 +63,7 @@ jobs:
           BUILD_TOOLS_VERSION: ${{ env.BUILD_TOOL_VERSION }}
 
       - name: rename apk
+        if: ${{ env.HAS_SIGNING_KEY == 'true' }}
         run: |
           sudo apt-get update && sudo apt-get install -y rename
           rename 's/release-unsigned-signed/release/' *.apk
@@ -66,4 +73,4 @@ jobs:
         name: upload apk
         with:
           body_path: metadata/en-US/changelogs/${{ env.VERSION_CODE }}04.txt
-          files: android/app/build/outputs/apk/full/release/*-release.apk
+          files: android/app/build/outputs/apk/full/release/*.apk

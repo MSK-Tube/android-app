@@ -2,7 +2,7 @@ const SUPPORTED_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.co
 
 export function isSupportedUrl(value: string) {
   try {
-    const url = new URL(value.replace('noutube://', 'https://'))
+    const url = new URL(value.replace(/^(?:msktube|noutube):\/\//, 'https://'))
     return ['http:', 'https:'].includes(url.protocol) && SUPPORTED_HOSTS.has(url.host)
   } catch {
     return false
@@ -10,7 +10,7 @@ export function isSupportedUrl(value: string) {
 }
 
 export function normalizeSupportedUrl(value: string) {
-  return value.replace('noutube://', 'https://')
+  return value.replace(/^(?:msktube|noutube):\/\//, 'https://')
 }
 
 /* youtu.be only redirects to the watch page. Nothing that decides where a link

@@ -34,7 +34,7 @@ export function getThumbnail(url: string) {
 }
 
 export function openSharedUrl(url: string, options: { newTab?: boolean } = {}) {
-  if (url.startsWith('noutube:auth')) {
+  if (url.startsWith('msktube:auth') || url.startsWith('noutube:auth')) {
     onReceiveAuthUrl(url)
     return
   }

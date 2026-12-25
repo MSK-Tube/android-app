@@ -1,19 +1,12 @@
-# <img src="desktop/icon.png" align="top" height="44"> NouTube
+# <img src="desktop/icon.png" align="top" height="44"> MSK-Tube
 
-Android, iOS, and Desktop app for YouTube and YouTube Music.
+Android, iOS, and Desktop app for YouTube and YouTube Music (cloned from [NouTube](https://github.com/nonbili/NouTube)).
 
-Install from F-Droid, or download APK from GitHub.
+Download APK from GitHub Releases.
 
-[<img src="https://img.shields.io/badge/F--Droid-1976D2?style=for-the-badge&logo=f-droid"
-    alt="Get it on F-Droid"
-    height="50">](https://f-droid.org/packages/jp.nonbili.noutube)
 [<img src="https://img.shields.io/badge/GitHub%20Releases-100000?style=for-the-badge&logo=github"
       alt="Get it on GitHub"
-      hspace="16"
-      height="50">](https://github.com/nonbili/NouTube/releases/latest)
-[<img src="https://img.shields.io/badge/TestFlight-0D96F6?style=for-the-badge&logo=appstore&logoColor=white"
-    alt="Join the iOS beta on TestFlight"
-    height="50">](https://testflight.apple.com/join/kkUdF2hV)
+      height="50">](https://github.com/MSK-Tube/android-app/releases/latest)
 
 Find Linux, macOS, Windows versions in [NouTube-Desktop](https://github.com/nonbili/NouTube-Desktop).
 

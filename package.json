@@ -3,7 +3,7 @@
     "desktop",
     "extension"
   ],
-  "name": "noutube",
+  "name": "msk-tube",
   "private": true,
   "main": "index.js",
   "version": "0.7.13",
