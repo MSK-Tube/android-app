@@ -2,9 +2,14 @@ name: Build APK
 
 on:
   push:
+    branches:
+      - main
     tags:
       - v*
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -35,7 +40,6 @@ jobs:
         run: ./gradlew assembleFullRelease
         working-directory: android
 
-      # https://github.com/r0adkll/sign-android-release/issues/84#issuecomment-1889636075
       - name: set build tool version
         shell: bash
         run: |
@@ -43,6 +47,7 @@ jobs:
           echo "BUILD_TOOL_VERSION=$BUILD_TOOL_VERSION" >> $GITHUB_ENV
           echo build tool version: $BUILD_TOOL_VERSION
           echo "VERSION_CODE=$(jq -r '.versionCode' package.json)" >> $GITHUB_ENV
+          echo "APP_VERSION=$(jq -r '.version' package.json)" >> $GITHUB_ENV
           if [ -n "${{ secrets.SIGNING_KEY }}" ]; then
             echo "HAS_SIGNING_KEY=true" >> $GITHUB_ENV
           else
@@ -62,15 +67,42 @@ jobs:
         env:
           BUILD_TOOLS_VERSION: ${{ env.BUILD_TOOL_VERSION }}
 
-      - name: rename apk
-        if: ${{ env.HAS_SIGNING_KEY == 'true' }}
+      - name: sign apk with fallback debug keystore
+        if: ${{ env.HAS_SIGNING_KEY == 'false' }}
+        shell: bash
         run: |
-          sudo apt-get update && sudo apt-get install -y rename
-          rename 's/release-unsigned-signed/release/' *.apk
-        working-directory: android/app/build/outputs/apk/full/release
+          APKSIGNER="/usr/local/lib/android/sdk/build-tools/${BUILD_TOOL_VERSION}/apksigner"
+          ZIPALIGN="/usr/local/lib/android/sdk/build-tools/${BUILD_TOOL_VERSION}/zipalign"
+          UNSIGNED_APK=$(ls android/app/build/outputs/apk/full/release/*-unsigned.apk | head -n 1)
+          ALIGNED_APK="android/app/build/outputs/apk/full/release/MSK-Tube-v${APP_VERSION}-aligned.apk"
+          SIGNED_APK="android/app/build/outputs/apk/full/release/MSK-Tube-v${APP_VERSION}.apk"
+          "$ZIPALIGN" -f -p 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+          "$APKSIGNER" sign \
+            --ks android/app/debug.keystore \
+            --ks-key-alias androiddebugkey \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --out "$SIGNED_APK" \
+            "$ALIGNED_APK"
+          rm -f "$UNSIGNED_APK" "$ALIGNED_APK"
+
+      - name: rename signed release apk
+        if: ${{ env.HAS_SIGNING_KEY == 'true' }}
+        shell: bash
+        run: |
+          SIGNED_APK=$(ls android/app/build/outputs/apk/full/release/*-signed.apk | head -n 1)
+          mv "$SIGNED_APK" "android/app/build/outputs/apk/full/release/MSK-Tube-v${APP_VERSION}.apk"
+
+      - uses: actions/upload-artifact@v4
+        name: upload apk artifact
+        with:
+          name: MSK-Tube-v${{ env.APP_VERSION }}-apk
+          path: android/app/build/outputs/apk/full/release/MSK-Tube-v${{ env.APP_VERSION }}.apk
+          if-no-files-found: error
 
       - uses: softprops/action-gh-release@v2
-        name: upload apk
+        if: startsWith(github.ref, 'refs/tags/v')
+        name: upload apk to release
         with:
-          body_path: metadata/en-US/changelogs/${{ env.VERSION_CODE }}04.txt
-          files: android/app/build/outputs/apk/full/release/*.apk
+          generate_release_notes: true
+          files: android/app/build/outputs/apk/full/release/MSK-Tube-v${{ env.APP_VERSION }}.apk
