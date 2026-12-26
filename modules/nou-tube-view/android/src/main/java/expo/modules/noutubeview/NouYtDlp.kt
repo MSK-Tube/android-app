@@ -93,6 +93,10 @@ internal class NouYtDlp(private val context: Context) {
     }.getOrNull()
   }
 
+  private fun addYouTubeExtractorArgs(request: YoutubeDLRequest) {
+    request.addOption("--extractor-args", "youtube:player_client=android,android_vr,default")
+  }
+
   fun listFormats(url: String, useCookies: Boolean): Map<String, Any> {
     ensureYoutubeDLInitialized()
 
@@ -102,6 +106,7 @@ internal class NouYtDlp(private val context: Context) {
     request.addOption("--no-playlist")
     request.addOption("-R", "1")
     request.addOption("--socket-timeout", "5")
+    addYouTubeExtractorArgs(request)
     cookiesFile?.let { request.addOption("--cookies", it.absolutePath) }
     NouProxy.ytDlpUrl()?.let { request.addOption("--proxy", it) }
     val response = try {
@@ -319,6 +324,7 @@ internal class NouYtDlp(private val context: Context) {
     // tellable apart instead of landing as "title", "title (1)", "title (2)" in Downloads.
     request.addOption("-o", "${tempDir.absolutePath}/%(title)s [%(format_id)s].%(ext)s")
     request.addOption("--no-playlist")
+    addYouTubeExtractorArgs(request)
     cookiesFile?.let { request.addOption("--cookies", it.absolutePath) }
     NouProxy.ytDlpUrl()?.let { request.addOption("--proxy", it) }
     // Exact-format-id picks can be VP9/AV1, which do not always
